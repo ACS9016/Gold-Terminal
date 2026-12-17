@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Terminal</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0f19;--panel:#111a2a;--line:#233149;--muted:#8fa2bd;--text:#eaf1fb;--green:#28c78a;--red:#ff647c;--gold:#f0bd55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
+header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:800;letter-spacing:1.5px}.live{font-size:11px;color:var(--green)}.live.off{color:var(--red)}
+main{padding:14px;max-width:1000px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}
+.label{color:var(--muted);font-size:11px;letter-spacing:1px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tf{background:#18253a;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:13px}
+.tf.active{border-color:var(--gold);color:var(--gold)}
+.quote{min-height:130px;margin-top:8px}
+.chart{height:500px;border-radius:10px;overflow:hidden;background:#101827;margin-top:10px}
+.chart .tradingview-widget-container,.chart .tradingview-widget-container__widget{height:100%;width:100%}
+.note{color:var(--muted);font-size:12px;line-height:1.55}
+.banner{display:none;background:#3a1620;border:1px solid var(--red);color:#ffd5dc;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px}
+footer{padding:18px;color:var(--muted);font-size:11px;text-align:center}
+@media(max-width:600px){.chart{height:440px}}
+</style></head>
+<body>
+<header><div class="brand">GOLD TERMINAL <span style="color:var(--gold)">/ XAUUSD</span></div><div class="live" id="net">● ONLINE</div></header>
+<main>
+<div class="banner" id="offline">Internet aloqasi yo‘q. Grafik va narx ko‘rsatilmaydi. Aloqa tiklangach, “Qayta yuklash” tugmasini bosing.</div>
+
+<section class="panel">
+ <div class="label">JONLI NARX · OANDA:XAUUSD</div>
+ <div class="quote" id="quote"></div>
+</section>
+
+<section class="panel">
+ <div class="row" id="timeframes">
+  <button class="tf active" data-tf="1">1M</button><button class="tf" data-tf="5">5M</button>
+  <button class="tf" data-tf="15">15M</button><button class="tf" data-tf="30">30M</button>
+  <button class="tf" data-tf="60">1H</button><button class="tf" data-tf="240">4H</button>
+  <button class="tf" data-tf="D">1D</button>
+ </div>
+ <div class="chart" id="chart"></div>
+ <p class="note">Grafikda EMA (ikki nusxa) va RSI indikatorlari qo‘shilgan. EMA uzunligini o‘zgartirish uchun grafikdagi indikator nomini bosing, sozlamalar (⚙) → Length: birinchisiga 50, ikkinchisiga 200 kiriting.</p>
+</section>
+
+<section class="panel">
+ <div class="label" style="margin-bottom:8px">INDIKATORLAR HAQIDA</div>
+ <p class="note"><b>EMA 50 / EMA 200</b> — narxning o‘rtacha yo‘nalishini ko‘rsatadi; qisqa EMA uzun EMA dan yuqorida bo‘lsa, trend yuqoriga yo‘nalgan hisoblanadi.<br>
+ <b>RSI 14</b> — 0–100 oralig‘ida harakat tezligini o‘lchaydi; 70 dan yuqori “haddan tashqari sotib olingan”, 30 dan past “haddan tashqari sotilgan” deb talqin qilinadi.</p>
+ <p class="note">Bu ilova o‘quv va kuzatuv vositasi. U BUY/SELL tavsiyasi, kirish nuqtasi yoki bitim ko‘rsatmasi bermaydi va moliyaviy maslahat emas. Kotirovka broker narxidan farq qilishi yoki kechikishi mumkin.</p>
+ <div class="row">
+  <button class="tf" id="reload">Qayta yuklash</button>
+ </div>
+</section>
+</main>
+<footer>GOLD TERMINAL v2.0 • O‘quv va bozor kuzatuv vositasi • Ma’lumot: TradingView</footer>
+
+<script>
+const SYMBOL = "OANDA:XAUUSD";
+let currentTf = "1";
+
+function mountWidget(target, scriptSrc, config) {
+  target.innerHTML = "";
+  const wrap = document.createElement("div");
+  wrap.className = "tradingview-widget-container";
+  const inner = document.createElement("div");
+  inner.className = "tradingview-widget-container__widget";
+  wrap.appendChild(inner);
+  const s = document.createElement("script");
+  s.type = "text/javascript";
+  s.src = scriptSrc;
+  s.async = true;
+  s.text = JSON.stringify(config);
+  wrap.appendChild(s);
+  target.appendChild(wrap);
+}
+
+function loadQuote() {
+  mountWidget(document.getElementById("quote"),
+    "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js",
+    { symbol: SYMBOL, width: "100%", isTransparent: true, colorTheme: "dark", locale: "en" });
+}
+
+function loadChart(tf) {
+  currentTf = tf;
+  mountWidget(document.getElementById("chart"),
+    "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js",
+    {
+      autosize: true, symbol: SYMBOL, interval: tf, timezone: "Etc/UTC",
+      theme: "dark", style: "1", locale: "en",
+      backgroundColor: "#101827", gridColor: "rgba(35,49,73,0.6)",
+      allow_symbol_change: false, hide_side_toolbar: false,
+      hide_top_toolbar: false, withdateranges: true, save_image: false,
+      studies: ["STD;EMA", "STD;EMA", "STD;RSI"],
+      support_host: "https://www.tradingview.com"
+    });
+}
+
+function loadAll() { loadQuote(); loadChart(currentTf); }
+
+document.querySelectorAll(".tf[data-tf]").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".tf[data-tf]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  loadChart(btn.dataset.tf);
+}));
+document.getElementById("reload").addEventListener("click", loadAll);
+
+function updateNet() {
+  const on = navigator.onLine;
+  const el = document.getElementById("net");
+  el.textContent = on ? "● ONLINE" : "● OFFLINE";
+  el.classList.toggle("off", !on);
+  document.getElementById("offline").style.display = on ? "none" : "block";
+}
+window.addEventListener("online", () => { updateNet(); loadAll(); });
+window.addEventListener("offline", updateNet);
+updateNet();
+loadAll();
+</script>
+</body></html>
