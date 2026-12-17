@@ -1,119 +1,114 @@
 <!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gold Terminal</title>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gold Terminal</title>
 <style>
-:root{color-scheme:dark;--bg:#0a0f19;--panel:#111a2a;--line:#233149;--muted:#8fa2bd;--text:#eaf1fb;--green:#28c78a;--red:#ff647c;--gold:#f0bd55}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Arial,sans-serif}
-header{padding:18px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.brand{font-weight:800;letter-spacing:1.5px}.live{font-size:11px;color:var(--green)}.live.off{color:var(--red)}
-main{padding:14px;max-width:1000px;margin:auto}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:12px}
-.label{color:var(--muted);font-size:11px;letter-spacing:1px}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tf{background:#18253a;border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:8px;font-size:13px}
-.tf.active{border-color:var(--gold);color:var(--gold)}
-.quote{min-height:130px;margin-top:8px}
-.chart{height:500px;border-radius:10px;overflow:hidden;background:#101827;margin-top:10px}
-.chart .tradingview-widget-container,.chart .tradingview-widget-container__widget{height:100%;width:100%}
-.note{color:var(--muted);font-size:12px;line-height:1.55}
-.banner{display:none;background:#3a1620;border:1px solid var(--red);color:#ffd5dc;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px}
-footer{padding:18px;color:var(--muted);font-size:11px;text-align:center}
-@media(max-width:600px){.chart{height:440px}}
-</style></head>
-<body>
-<header><div class="brand">GOLD TERMINAL <span style="color:var(--gold)">/ XAUUSD</span></div><div class="live" id="net">● ONLINE</div></header>
+:root{color-scheme:dark;--bg:#0f0d08;--p:#1b170d;--l:#3a3118;--m:#a89c7e;--t:#f1ecdf;--g:#28c78a;--r:#ff647c;--y:#f0bd55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:14px Arial,sans-serif}
+header{padding:12px 14px;border-bottom:1px solid var(--l);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800}.brand small{display:block;color:var(--m);font-weight:400;font-size:11px}
+#price{color:var(--y);font:700 20px monospace}.st{font-size:11px;color:var(--m)}.dot{color:var(--g)}.dot.off{color:var(--r)}
+nav{display:flex;overflow-x:auto;border-bottom:1px solid var(--l)}nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--m);padding:12px 14px;white-space:nowrap;font-size:13px}
+nav button.on{color:var(--t);border-color:var(--y)}
+main{max-width:980px;margin:auto;padding:14px}h2{font-size:15px;margin:14px 0 8px}
+.card{background:var(--p);border:1px solid var(--l);border-left:4px solid var(--g);border-radius:10px;padding:12px;margin-bottom:10px}.card.sell{border-left-color:var(--r)}
+.top{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.pill{border:1px solid var(--l);border-radius:20px;padding:2px 8px;font-size:11px;color:var(--m)}
+.b{color:var(--g);font-weight:700}.s{color:var(--r);font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cell{background:#120f08;border-radius:8px;padding:8px;font-size:11px;color:var(--m)}.cell b{display:block;font:700 15px monospace;color:var(--t);margin-top:4px}
+.small{font-size:12px;color:var(--m);line-height:1.5;margin:8px 0 0}.warn{color:var(--y)}
+button.btn{background:#241e10;border:1px solid var(--l);color:var(--t);padding:9px 12px;border-radius:8px;font-size:13px;margin:4px 4px 0 0}
+button.btn.y{background:var(--y);color:#111;font-weight:700}button.btn.on{border-color:var(--y);color:var(--y)}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 6px;border-bottom:1px solid var(--l);text-align:left}th{color:var(--m);font-weight:400}
+.sc{background:#241e10;border-radius:6px;padding:3px 8px;font-family:monospace}
+label{display:block;font-size:11px;color:var(--m);margin:10px 0 4px}input,select{width:100%;background:#120f08;border:1px solid var(--l);color:var(--t);border-radius:8px;padding:10px;font-size:14px}
+.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;font-size:13px;color:var(--t)}.chk input{width:auto}
+.chart{height:480px;border-radius:10px;overflow:hidden;background:#101827;margin-top:10px}.chart .tradingview-widget-container,.chart .tradingview-widget-container__widget{height:100%;width:100%}
+.box{background:#2a2210;border:1px solid var(--y);border-radius:8px;padding:10px;font-size:12px;margin-top:14px}
+footer{padding:14px;color:var(--m);font-size:11px;text-align:center}
+@media(max-width:600px){.g3{grid-template-columns:1fr 1fr 1fr}.cell b{font-size:13px}}
+</style></head><body>
+<header><div class="brand">Gold Signal · XAU/USDT<small>Buy (Long) va Sell (Short) signallari</small></div>
+<div id="price">--</div><div class="st"><span id="dot" class="dot">●</span> <span id="stat">Yuklanmoqda…</span><br><button class="btn" id="snd">Ovoz yoqilgan: yo‘q</button><button class="btn" id="scan">Hozir tekshirish</button></div></header>
+<nav id="tabs"><button data-t="signals" class="on">Signals (Signallar)</button><button data-t="chart">Chart (TradingView)</button><button data-t="calc">Calculator</button><button data-t="log">Log (Tarix)</button><button data-t="set">Settings</button></nav>
 <main>
-<div class="banner" id="offline">Internet aloqasi yo‘q. Grafik va narx ko‘rsatilmaydi. Aloqa tiklangach, “Qayta yuklash” tugmasini bosing.</div>
-
-<section class="panel">
- <div class="label">JONLI NARX · OANDA:XAUUSD</div>
- <div class="quote" id="quote"></div>
-</section>
-
-<section class="panel">
- <div class="row" id="timeframes">
-  <button class="tf active" data-tf="1">1M</button><button class="tf" data-tf="5">5M</button>
-  <button class="tf" data-tf="15">15M</button><button class="tf" data-tf="30">30M</button>
-  <button class="tf" data-tf="60">1H</button><button class="tf" data-tf="240">4H</button>
-  <button class="tf" data-tf="D">1D</button>
- </div>
- <div class="chart" id="chart"></div>
- <p class="note">Grafikda EMA (ikki nusxa) va RSI indikatorlari qo‘shilgan. EMA uzunligini o‘zgartirish uchun grafikdagi indikator nomini bosing, sozlamalar (⚙) → Length: birinchisiga 50, ikkinchisiga 200 kiriting.</p>
-</section>
-
-<section class="panel">
- <div class="label" style="margin-bottom:8px">INDIKATORLAR HAQIDA</div>
- <p class="note"><b>EMA 50 / EMA 200</b> — narxning o‘rtacha yo‘nalishini ko‘rsatadi; qisqa EMA uzun EMA dan yuqorida bo‘lsa, trend yuqoriga yo‘nalgan hisoblanadi.<br>
- <b>RSI 14</b> — 0–100 oralig‘ida harakat tezligini o‘lchaydi; 70 dan yuqori “haddan tashqari sotib olingan”, 30 dan past “haddan tashqari sotilgan” deb talqin qilinadi.</p>
- <p class="note">Bu ilova o‘quv va kuzatuv vositasi. U BUY/SELL tavsiyasi, kirish nuqtasi yoki bitim ko‘rsatmasi bermaydi va moliyaviy maslahat emas. Kotirovka broker narxidan farq qilishi yoki kechikishi mumkin.</p>
- <div class="row">
-  <button class="tf" id="reload">Qayta yuklash</button>
- </div>
-</section>
-</main>
-<footer>GOLD TERMINAL v2.0 • O‘quv va bozor kuzatuv vositasi • Ma’lumot: TradingView</footer>
-
+<section id="signals"><h2>Active Signals (Faol signallar)</h2><div id="active"></div>
+<h2>Closest Candidates (Signalga eng yaqin variantlar)</h2><p class="small">Hali signal darajasiga yetmagan variantlar va sababi.</p><table id="cand"></table></section>
+<section id="chart" hidden><div id="tfs"></div><div class="chart" id="cw"></div><p class="small">Grafik: OANDA:XAUUSD (TradingView). Signallar esa XAUT/USDT bozoridan hisoblanadi, narxlar biroz farq qilishi mumkin. EMA uzunligini indikator sozlamasidan o‘zgartiring.</p></section>
+<section id="calc" hidden><div class="g3"><div><label>Kapital ($)</label><input id="c_cap" type="number"></div><div><label>Risk (%)</label><input id="c_risk" type="number" step="0.1"></div><div><label>Entry</label><input id="c_in" type="number" step="0.01"></div><div><label>Stop Loss</label><input id="c_sl" type="number" step="0.01"></div><div><label>Take Profit</label><input id="c_tp" type="number" step="0.01"></div></div><div class="card" id="c_out" style="margin-top:14px;border-left-color:var(--y)">Qiymatlarni kiriting.</div></section>
+<section id="log" hidden><button class="btn" id="clr">Tarixni tozalash</button><table id="logt"></table></section>
+<section id="set" hidden>
+<div class="g3"><div><label>Signal chegarasi (ball 50–95)</label><input id="s_thr" type="number" min="50" max="95"></div><div><label>Min TP masofasi (%)</label><input id="s_min" type="number" step="0.05"></div><div><label>Ma’lumot manbai</label><select id="s_src"><option value="auto">Auto</option><option value="binance">Binance</option><option value="bybit">Bybit</option><option value="okx">OKX</option></select></div><div><label>Kapital ($)</label><input id="s_cap" type="number"></div><div><label>Risk (%)</label><input id="s_risk" type="number" step="0.1"></div></div>
+<label>Vaqt oraliqlari</label><div id="s_tfs"></div><label>Yo‘nalishlar</label><span class="chk"><input type="checkbox" id="s_buy">BUY</span><span class="chk"><input type="checkbox" id="s_sell">SELL</span>
+<p class="small">Ball = 7 ta indikatordan nechtasi bir yo‘nalishni ko‘rsatishi (EMA20/50, EMA200, RSI, MACD, Stoch, SMA20, Momentum). Chegara qancha baland, signal shuncha kam. SL = 1.5×ATR, TP = 2×ATR.</p></section>
+<div class="box">Bu dastur kafolat bermaydi va moliyaviy maslahat emas. Hech qanday indikator 100% to‘g‘ri ishlamaydi. Stop Loss’ni doim qo‘ying, avval demo hisobda sinang. Oltin yangiliklarda juda tez sakraydi, 1m va 15m signallar ayniqsa xavfli.</div>
+</main><footer>Ma’lumot internet orqali olinadi (XAUT/USDT spot) · Moliyaviy maslahat emas</footer>
 <script>
-const SYMBOL = "OANDA:XAUUSD";
-let currentTf = "1";
-
-function mountWidget(target, scriptSrc, config) {
-  target.innerHTML = "";
-  const wrap = document.createElement("div");
-  wrap.className = "tradingview-widget-container";
-  const inner = document.createElement("div");
-  inner.className = "tradingview-widget-container__widget";
-  wrap.appendChild(inner);
-  const s = document.createElement("script");
-  s.type = "text/javascript";
-  s.src = scriptSrc;
-  s.async = true;
-  s.text = JSON.stringify(config);
-  wrap.appendChild(s);
-  target.appendChild(wrap);
-}
-
-function loadQuote() {
-  mountWidget(document.getElementById("quote"),
-    "https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js",
-    { symbol: SYMBOL, width: "100%", isTransparent: true, colorTheme: "dark", locale: "en" });
-}
-
-function loadChart(tf) {
-  currentTf = tf;
-  mountWidget(document.getElementById("chart"),
-    "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js",
-    {
-      autosize: true, symbol: SYMBOL, interval: tf, timezone: "Etc/UTC",
-      theme: "dark", style: "1", locale: "en",
-      backgroundColor: "#101827", gridColor: "rgba(35,49,73,0.6)",
-      allow_symbol_change: false, hide_side_toolbar: false,
-      hide_top_toolbar: false, withdateranges: true, save_image: false,
-      studies: ["STD;EMA", "STD;EMA", "STD;RSI"],
-      support_host: "https://www.tradingview.com"
-    });
-}
-
-function loadAll() { loadQuote(); loadChart(currentTf); }
-
-document.querySelectorAll(".tf[data-tf]").forEach(btn => btn.addEventListener("click", () => {
-  document.querySelectorAll(".tf[data-tf]").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
-  loadChart(btn.dataset.tf);
-}));
-document.getElementById("reload").addEventListener("click", loadAll);
-
-function updateNet() {
-  const on = navigator.onLine;
-  const el = document.getElementById("net");
-  el.textContent = on ? "● ONLINE" : "● OFFLINE";
-  el.classList.toggle("off", !on);
-  document.getElementById("offline").style.display = on ? "none" : "block";
-}
-window.addEventListener("online", () => { updateNet(); loadAll(); });
-window.addEventListener("offline", updateNet);
-updateNet();
-loadAll();
-</script>
-</body></html>
+const $=s=>document.querySelector(s);
+const TF={'1m':{b:'1m',y:'1',o:'1m',tv:'1'},'15m':{b:'15m',y:'15',o:'15m',tv:'15'},'30m':{b:'30m',y:'30',o:'30m',tv:'30'},'1h':{b:'1h',y:'60',o:'1H',tv:'60'},'1d':{b:'1d',y:'D',o:'1D',tv:'D'},'1w':{b:'1w',y:'W',o:'1W',tv:'W'}};
+const NM=['EMA20>EMA50','Narx>EMA200','RSI','MACD','Stoch','SMA20','Momentum'];
+const DEF={thr:70,min:0.2,src:'auto',tfs:['15m','30m','1h','1d'],buy:true,sell:true,cap:500,risk:1,sound:false};
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=Object.assign({},DEF,ld('gt_s',{})),LOG=ld('gt_log',[]),first=true,res={},price=null,okSrc=null;
+const f2=v=>Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const gj=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()};
+const SRC={
+binance:async tf=>(await gj(`https://api.binance.com/api/v3/klines?symbol=XAUTUSDT&interval=${TF[tf].b}&limit=300`)).map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]})),
+bybit:async tf=>(await gj(`https://api.bybit.com/v5/market/kline?category=spot&symbol=XAUTUSDT&interval=${TF[tf].y}&limit=300`)).result.list.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]})).reverse(),
+okx:async tf=>(await gj(`https://www.okx.com/api/v5/market/candles?instId=XAUT-USDT&bar=${TF[tf].o}&limit=300`)).data.map(k=>({t:+k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4]})).reverse()};
+async function candles(tf){const order=S.src==='auto'?(okSrc?[okSrc,...['binance','bybit','okx'].filter(x=>x!==okSrc)]:['binance','bybit','okx']):[S.src];
+ for(const s of order){try{const d=await SRC[s](tf);if(d.length>210){okSrc=s;return d}}catch(e){}}throw new Error('no data')}
+const ema=(a,n)=>{const k=2/(n+1);let e=a[0];return a.map((v,i)=>i?(e=v*k+e*(1-k)):e)};
+function rsi(c,n=14){let g=0,l=0;for(let i=1;i<=n;i++){const d=c[i]-c[i-1];d>=0?g+=d:l-=d}g/=n;l/=n;let R=50;for(let i=n+1;i<c.length;i++){const d=c[i]-c[i-1];g=(g*(n-1)+Math.max(d,0))/n;l=(l*(n-1)+Math.max(-d,0))/n;R=l===0?100:100-100/(1+g/l)}return R}
+function atr(x,n=14){const tr=x.map((k,i)=>i?Math.max(k.h-k.l,Math.abs(k.h-x[i-1].c),Math.abs(k.l-x[i-1].c)):k.h-k.l);let a=tr.slice(1,n+1).reduce((s,v)=>s+v,0)/n;for(let i=n+1;i<tr.length;i++)a=(a*(n-1)+tr[i])/n;return a}
+function analyze(x){const c=x.map(k=>k.c),L=c.length-1,e20=ema(c,20),e50=ema(c,50),e200=ema(c,200),R=rsi(c);
+ const a=ema(c,12),b=ema(c,26),mc=a.map((v,i)=>v-b[i]),sg=ema(mc,9),h=mc[L]-sg[L],hp=mc[L-1]-sg[L-1];
+ const w=x.slice(-14),hh=Math.max(...w.map(k=>k.h)),ll=Math.min(...w.map(k=>k.l)),K=hh===ll?50:(c[L]-ll)/(hh-ll)*100;
+ const sma=c.slice(-20).reduce((s,v)=>s+v,0)/20,roc=c[L]-c[L-10];
+ return{buy:[e20[L]>e50[L],c[L]>e200[L],R>50&&R<75,h>0&&h>=hp,K>50&&K<90,c[L]>sma,roc>0],
+ sell:[e20[L]<e50[L],c[L]<e200[L],R<50&&R>25,h<0&&h<=hp,K<50&&K>10,c[L]<sma,roc<0],atr:atr(x),t:x[L].t}}
+function beep(){if(!S.sound)return;try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start();o.stop(c.currentTime+0.35)}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+async function run(){$('#stat').textContent='Tekshirilmoqda…';let err=0;
+ await Promise.all(S.tfs.map(async tf=>{try{const d=await candles(tf);price=d[d.length-1].c;res[tf]=analyze(d.slice(0,-1))}catch(e){err++;delete res[tf]}}));
+ $('#dot').className='dot'+(err===S.tfs.length?' off':'');
+ $('#stat').textContent=err===S.tfs.length?'Ma’lumot yo‘q · internetni tekshiring':'Faol · '+(okSrc||'')+' · '+new Date().toLocaleTimeString();
+ if(price)$('#price').textContent=f2(price);render()}
+function build(){const act=[],cand=[];
+ for(const tf of S.tfs){const r=res[tf];if(!r)continue;
+  for(const side of['buy','sell']){const n=r[side].filter(Boolean).length,sc=Math.round(n/7*100),dir=side==='buy'?1:-1,e=price,tp=e+dir*2*r.atr,sl=e-dir*1.5*r.atr,tpp=Math.abs(tp-e)/e*100;
+   const o={tf,side,n,sc,e,tp,sl,tpp,t:r.t,ok:r[side]};let why='';
+   if(!S[side])why='Bu yo‘nalish o‘chirilgan';else if(sc<S.thr)why=`Indikatorlar yetarli emas (${n}/7)`;else if(tpp<S.min)why=`TP masofasi kichik (${tpp.toFixed(2)}%)`;
+   why?(o.why=why,cand.push(o)):act.push(o)}}
+ return{act:act.sort((a,b)=>b.sc-a.sc),cand:cand.sort((a,b)=>b.sc-a.sc).slice(0,8)}}
+function size(e,sl){const risk=S.cap*S.risk/100,d=Math.abs(e-sl);let oz=risk/d,lim=false;if(oz*e>S.cap){oz=S.cap/e;lim=true}return{oz,lim,loss:oz*d}}
+function render(){const{act,cand}=build();let newSig=false;
+ $('#active').innerHTML=act.length?act.map(o=>{const z=size(o.e,o.sl),pf=z.oz*Math.abs(o.tp-o.e),B=o.side==='buy';
+  const key=o.tf+'|'+o.side+'|'+o.t;if(!LOG.some(l=>l.k===key)){LOG.unshift({k:key,time:Date.now(),tf:o.tf,side:o.side,e:o.e,tp:o.tp,sl:o.sl,sc:o.sc});LOG=LOG.slice(0,100);sv('gt_log',LOG);newSig=true}
+  return`<div class="card ${B?'':'sell'}"><div class="top"><b style="font-size:16px">XAU/USDT</b><span class="${B?'b':'s'}">${B?'BUY (Sotib olish)':'SELL (Sotish)'}</span><span class="pill">${o.tf}</span><span class="pill">Ball ${o.sc}/100</span><span class="pill">Indikator ${o.n}/7</span></div>
+  <div class="g3"><div class="cell">Entry (Kirish)<b>${f2(o.e)}</b></div><div class="cell">Take Profit<b style="color:var(--g)">${f2(o.tp)}</b></div><div class="cell">Stop Loss<b style="color:var(--r)">${f2(o.sl)}</b></div></div>
+  <p class="small">$${f2(S.cap)} kapital, ${S.risk}% risk: hajm ${z.oz.toFixed(3)} oz · TP da <b style="color:var(--g)">+$${f2(pf)}</b>, SL da <b style="color:var(--r)">-$${f2(z.loss)}</b>.${z.lim?' <span class="warn">Kapital yetmagani uchun hajm kichraytirilgan.</span>':''}${B?'':'<br><span class="warn">Sotish signali: short ochish yoki mavjud pozitsiyani yopish belgisi.</span>'}</p>
+  <p class="small">Mos indikatorlar: ${NM.filter((_,i)=>o.ok[i]).join(', ')||'—'}</p><button class="btn y" onclick="goChart('${o.tf}')">Grafikda ko‘rish</button><button class="btn" onclick="toCalc(${o.e},${o.sl},${o.tp})">Calculator</button></div>`}).join(''):'<div class="card" style="border-left-color:var(--l)">Hozircha faol signal yo‘q. Dastur har 60 soniyada bozorni tekshiradi.</div>';
+ $('#cand').innerHTML='<tr><th>TF</th><th>Yo‘nalish</th><th>Ball</th><th>Nega hali signal emas</th></tr>'+cand.map(o=>`<tr><td><b>${o.tf}</b></td><td class="${o.side==='buy'?'b':'s'}">${o.side.toUpperCase()}</td><td><span class="sc">${o.sc}</span></td><td>${o.why}</td></tr>`).join('');
+ if(newSig&&!first)beep();first=false;renderLog()}
+function renderLog(){$('#logt').innerHTML='<tr><th>Vaqt</th><th>TF</th><th></th><th>Entry</th><th>TP</th><th>SL</th><th>Ball</th></tr>'+LOG.map(l=>`<tr><td>${new Date(l.time).toLocaleString()}</td><td>${l.tf}</td><td class="${l.side==='buy'?'b':'s'}">${l.side.toUpperCase()}</td><td>${f2(l.e)}</td><td>${f2(l.tp)}</td><td>${f2(l.sl)}</td><td>${l.sc}</td></tr>`).join('')}
+// chart
+let ctf='15m';function mount(){const t=$('#cw');t.innerHTML='';const w=document.createElement('div');w.className='tradingview-widget-container';const i=document.createElement('div');i.className='tradingview-widget-container__widget';w.appendChild(i);const s=document.createElement('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js';s.async=true;s.text=JSON.stringify({autosize:true,symbol:'OANDA:XAUUSD',interval:TF[ctf].tv,timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',backgroundColor:'#101827',allow_symbol_change:false,studies:['STD;EMA','STD;EMA','STD;RSI'],support_host:'https://www.tradingview.com'});w.appendChild(s);t.appendChild(w);
+ $('#tfs').innerHTML=Object.keys(TF).map(k=>`<button class="btn ${k===ctf?'on':''}" data-k="${k}">${k}</button>`).join('')}
+$('#tfs').onclick=e=>{const k=e.target.dataset.k;if(k){ctf=k;mount()}};
+function show(t){document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==t);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='chart')mount()}
+$('#tabs').onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
+window.goChart=tf=>{ctf=tf;show('chart')};
+// calc
+function calc(){const cap=+$('#c_cap').value,rk=+$('#c_risk').value,e=+$('#c_in').value,sl=+$('#c_sl').value,tp=+$('#c_tp').value;if(!(cap&&rk&&e&&sl)||e===sl){$('#c_out').textContent='Kapital, risk, Entry va Stop Loss ni kiriting.';return}
+ const d=Math.abs(e-sl);let oz=cap*rk/100/d,lim=oz*e>cap;if(lim)oz=cap/e;const loss=oz*d,pf=tp?oz*Math.abs(tp-e):0;
+ $('#c_out').innerHTML=`Hajm: <b>${oz.toFixed(3)} oz</b> (≈ $${f2(oz*e)})${lim?' <span class="warn">kapital bilan cheklangan</span>':''}<br>SL da zarar: <b style="color:var(--r)">-$${f2(loss)}</b>${tp?`<br>TP da foyda: <b style="color:var(--g)">+$${f2(pf)}</b> · R:R = ${(Math.abs(tp-e)/d).toFixed(2)}`:''}`}
+['c_cap','c_risk','c_in','c_sl','c_tp'].forEach(i=>$('#'+i).oninput=calc);
+window.toCalc=(e,sl,tp)=>{$('#c_cap').value=S.cap;$('#c_risk').value=S.risk;$('#c_in').value=e.toFixed(2);$('#c_sl').value=sl.toFixed(2);$('#c_tp').value=tp.toFixed(2);calc();show('calc')};
+$('#c_cap').value=S.cap;$('#c_risk').value=S.risk;
+// settings
+$('#s_tfs').innerHTML=Object.keys(TF).map(k=>`<label class="chk"><input type="checkbox" value="${k}" ${S.tfs.includes(k)?'checked':''}>${k}</label>`).join('');
+$('#s_thr').value=S.thr;$('#s_min').value=S.min;$('#s_src').value=S.src;$('#s_cap').value=S.cap;$('#s_risk').value=S.risk;$('#s_buy').checked=S.buy;$('#s_sell').checked=S.sell;
+$('#set').onchange=()=>{S.thr=Math.min(95,Math.max(50,+$('#s_thr').value||70));S.min=+$('#s_min').value||0;S.src=$('#s_src').value;S.cap=+$('#s_cap').value||500;S.risk=+$('#s_risk').value||1;S.buy=$('#s_buy').checked;S.sell=$('#s_sell').checked;
+ S.tfs=[...document.querySelectorAll('#s_tfs input:checked')].map(i=>i.value);sv('gt_s',S);run()};
+$('#snd').onclick=()=>{S.sound=!S.sound;sv('gt_s',S);$('#snd').textContent='Ovoz yoqilgan: '+(S.sound?'ha':'yo‘q');beep()};$('#snd').textContent='Ovoz yoqilgan: '+(S.sound?'ha':'yo‘q');
+$('#scan').onclick=run;$('#clr').onclick=()=>{LOG=[];sv('gt_log',LOG);renderLog()};
+renderLog();run();setInterval(run,60000);
+</script></body></html>
